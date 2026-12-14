@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Progresja</title>
-<meta name="description" content="Cele treningowe Push/Pull z Hevy — rozgrzewka, progresja i RPE.">
-<meta name="theme-color" content="#09090b">
+<meta name="description" content="Informator treningowy Push/Pull z Hevy — rozgrzewka i cele robocze 3 × równo.">
+<meta name="theme-color" content="#12071f">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -15,153 +15,138 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <style>
   :root{
-    --bg:#09090b; --card:rgba(24,24,27,.82); --card2:rgba(39,39,42,.72);
-    --line:rgba(255,255,255,.09); --text:#fafafa; --muted:#a1a1aa; --faint:#71717a;
-    --accent:#22c55e; --accent2:#4ade80; --accent-dark:rgba(34,197,94,.14);
-    --warn:#fbbf24; --danger:#f87171; --radius:24px;
-    --shadow:0 18px 44px rgba(0,0,0,.42);
+    --bg:#12071f; --card:rgba(38,20,64,.66); --card2:rgba(255,255,255,.055);
+    --line:rgba(196,181,253,.18); --text:#f5f3ff; --muted:#c4b5fd; --faint:#9d8bc7;
+    --violet:#8b5cf6; --violet2:#a78bfa; --fuchsia:#e879f9; --cyan:#67e8f9;
+    --radius:26px; --shadow:0 22px 50px rgba(0,0,0,.45);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html{color-scheme:dark;scroll-behavior:smooth}
   body{
-    margin:0;min-height:100dvh;color:var(--text);overscroll-behavior-y:none;
+    margin:0;min-height:100dvh;color:var(--text);overscroll-behavior-y:none;overflow-x:hidden;
     font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Inter,Arial,sans-serif;
-    background:
-      radial-gradient(560px 380px at 85% -80px, rgba(34,197,94,.20), transparent 62%),
-      radial-gradient(480px 340px at -120px 260px, rgba(34,197,94,.08), transparent 60%),
-      var(--bg);
-    padding:calc(env(safe-area-inset-top) + 18px) 16px calc(env(safe-area-inset-bottom) + 32px);
-    max-width:640px;margin-inline:auto;
+    background:var(--bg);
+    padding:calc(env(safe-area-inset-top) + 20px) 16px calc(env(safe-area-inset-bottom) + 36px);
+    max-width:640px;margin-inline:auto;position:relative;
   }
+  /* --- tło: aurora + wzór --- */
+  .aurora{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;
+    background:
+      radial-gradient(620px 420px at 88% -90px, rgba(139,92,246,.42), transparent 62%),
+      radial-gradient(520px 380px at -140px 320px, rgba(232,121,249,.20), transparent 60%),
+      radial-gradient(560px 460px at 110% 78%, rgba(103,232,249,.13), transparent 62%),
+      linear-gradient(180deg,#160a28 0%,#12071f 46%,#0d0518 100%);}
+  .aurora::before,.aurora::after{content:"";position:absolute;border-radius:50%;filter:blur(64px);opacity:.55}
+  .aurora::before{width:340px;height:340px;left:-110px;top:6%;
+    background:radial-gradient(circle,#7c3aed,transparent 68%);animation:drift 16s ease-in-out infinite alternate}
+  .aurora::after{width:300px;height:300px;right:-100px;top:44%;
+    background:radial-gradient(circle,#c026d3,transparent 68%);animation:drift 20s ease-in-out infinite alternate-reverse}
+  @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(56px,84px) scale(1.16)}}
+  .pattern{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+    background-image:
+      linear-gradient(rgba(196,181,253,.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(196,181,253,.055) 1px, transparent 1px);
+    background-size:34px 34px;
+    -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 72%);
+            mask-image:linear-gradient(180deg,#000 0%,transparent 72%);}
   button{font:inherit;touch-action:manipulation;user-select:none;-webkit-user-select:none}
   button:active{transform:scale(.975)}
-  header{padding:2px 2px 0}
-  .eyebrow{
-    display:flex;align-items:center;gap:8px;color:var(--accent2);
-    font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
-  }
-  .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);
-    box-shadow:0 0 0 5px rgba(34,197,94,.16)}
-  h1{font-size:42px;line-height:1.02;letter-spacing:-.035em;margin:8px 0 6px;font-weight:850}
-  h1 .dot{color:var(--accent)}
-  .meta{color:var(--muted);font-size:13.5px;line-height:1.5}
-  .meta b{color:var(--text);font-weight:650}
+  header{padding:2px 2px 0;animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+  .eyebrow{display:flex;align-items:center;gap:9px;color:var(--violet2);
+    font-size:12px;font-weight:850;letter-spacing:.16em;text-transform:uppercase}
+  .eyebrow::before{content:"";width:9px;height:9px;border-radius:3px;transform:rotate(45deg);
+    background:linear-gradient(135deg,var(--fuchsia),var(--violet));
+    box-shadow:0 0 14px rgba(232,121,249,.75);animation:pulse 2.6s ease-in-out infinite}
+  @keyframes pulse{0%,100%{transform:rotate(45deg) scale(1)}50%{transform:rotate(45deg) scale(1.28)}}
+  h1{font-size:46px;line-height:1.0;letter-spacing:-.04em;margin:10px 0 8px;font-weight:880;
+    background:linear-gradient(92deg,#fff 8%,var(--violet2) 52%,var(--fuchsia) 96%);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+  .meta{color:var(--muted);font-size:13.5px;line-height:1.55}
+  .meta b{color:var(--text);font-weight:680}
   .hero{
-    margin-top:18px;border:1px solid rgba(34,197,94,.28);border-radius:28px;overflow:hidden;
-    background:linear-gradient(145deg, rgba(34,197,94,.20), rgba(24,24,27,.88) 52%);
-    box-shadow:var(--shadow);padding:18px;
+    position:relative;margin-top:20px;border:1px solid rgba(167,139,250,.42);border-radius:30px;overflow:hidden;
+    background:linear-gradient(148deg, rgba(139,92,246,.40), rgba(38,20,64,.78) 56%, rgba(192,38,211,.24));
+    box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.16);padding:20px;
+    animation:rise .55s .06s cubic-bezier(.2,.8,.2,1) both;
   }
-  .hero-top{display:flex;justify-content:space-between;align-items:flex-end;gap:14px}
-  .hero-label{color:var(--muted);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
-  .hero-plan{font-size:34px;font-weight:850;letter-spacing:-.03em;line-height:1.05;margin-top:3px}
-  .hero-pct{font-size:30px;font-weight:850;color:var(--accent2);font-variant-numeric:tabular-nums}
-  .hero-sub{color:var(--muted);font-size:13px;margin-top:6px;line-height:1.45}
-  .progress{height:10px;background:rgba(255,255,255,.10);border-radius:99px;overflow:hidden;margin-top:16px}
-  .progress-fill{height:100%;width:0;border-radius:99px;
-    background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .45s cubic-bezier(.2,.8,.2,1)}
-  .hero-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px}
-  .hero-count{color:var(--muted);font-size:13px;font-weight:650}
-  .reset{appearance:none;border:0;background:transparent;color:var(--faint);
-    font-size:13px;font-weight:700;padding:8px 2px;cursor:pointer}
+  .hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;
+    background:repeating-linear-gradient(115deg, transparent 0 18px, rgba(255,255,255,.05) 18px 19px)}
+  .hero-label{color:var(--muted);font-size:11.5px;font-weight:850;letter-spacing:.14em;text-transform:uppercase;position:relative;z-index:1}
+  .hero-plan{font-size:40px;font-weight:880;letter-spacing:-.035em;line-height:1.04;margin-top:4px;position:relative;z-index:1}
+  .hero-sub{color:#ddd6fe;font-size:14px;margin-top:8px;line-height:1.5;position:relative;z-index:1}
+  .hero-stats{display:flex;gap:8px;margin-top:16px;position:relative;z-index:1;flex-wrap:wrap}
+  .hero-stats span{background:rgba(18,7,31,.42);border:1px solid rgba(196,181,253,.35);
+    border-radius:999px;padding:8px 13px;font-size:13px;font-weight:750;color:#ede9fe}
   .plans{
     position:sticky;top:calc(env(safe-area-inset-top) + 10px);z-index:30;
     display:grid;grid-template-columns:repeat(4,1fr);gap:5px;
-    background:rgba(18,18,21,.86);backdrop-filter:blur(18px) saturate(1.4);
-    -webkit-backdrop-filter:blur(18px) saturate(1.4);
-    border:1px solid var(--line);border-radius:20px;padding:5px;margin:16px 0;
-    box-shadow:0 12px 32px rgba(0,0,0,.35);
+    background:rgba(24,12,44,.84);backdrop-filter:blur(18px) saturate(1.5);
+    -webkit-backdrop-filter:blur(18px) saturate(1.5);
+    border:1px solid var(--line);border-radius:21px;padding:5px;margin:16px 0;
+    box-shadow:0 14px 36px rgba(0,0,0,.42);
   }
-  .plans button{
-    appearance:none;border:0;border-radius:15px;padding:13px 1px;cursor:pointer;min-height:54px;
-    background:transparent;color:var(--muted);font-size:15px;font-weight:800;letter-spacing:-.01em;
-    transition:background .2s,color .2s;
-  }
-  .plans button.active{background:linear-gradient(180deg,var(--accent2),var(--accent));color:#04150a;
-    box-shadow:0 8px 20px rgba(34,197,94,.28)}
+  .plans button{appearance:none;border:0;border-radius:16px;padding:13px 1px;cursor:pointer;min-height:54px;
+    background:transparent;color:var(--muted);font-size:15px;font-weight:830;letter-spacing:-.01em;
+    transition:background .25s,color .25s,box-shadow .25s}
+  .plans button.active{color:#fff;
+    background:linear-gradient(135deg,var(--violet),#c026d3);
+    box-shadow:0 10px 24px rgba(139,92,246,.45), inset 0 1px 0 rgba(255,255,255,.35)}
   .card{
-    position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-    padding:18px 16px 16px;margin:0 0 14px;box-shadow:var(--shadow);
-    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-    animation:rise .45s cubic-bezier(.2,.8,.2,1) both;
+    position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 18px 18px;margin:0 0 14px;box-shadow:var(--shadow);
+    backdrop-filter:blur(16px) saturate(1.35);-webkit-backdrop-filter:blur(16px) saturate(1.35);
+    animation:rise .5s cubic-bezier(.2,.8,.2,1) both;
   }
-  .card:nth-child(2){animation-delay:.04s}.card:nth-child(3){animation-delay:.08s}
-  .card:nth-child(4){animation-delay:.12s}.card:nth-child(5){animation-delay:.16s}
-  .card:nth-child(6){animation-delay:.20s}
-  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-  .card::before{content:"";position:absolute;left:0;top:22px;bottom:22px;width:3px;border-radius:99px;
-    background:linear-gradient(180deg,var(--accent2),transparent)}
-  .card.done{border-color:rgba(34,197,94,.5)}
-  .card.done .ex-name{color:var(--accent2)}
-  .ex-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding-left:8px}
-  .ex-kicker{color:var(--faint);font-size:11px;font-weight:850;letter-spacing:.13em;text-transform:uppercase}
-  .ex-name{font-size:21px;font-weight:820;line-height:1.22;letter-spacing:-.02em;margin-top:3px}
-  .badge{
-    flex:0 0 auto;font-size:10.5px;font-weight:850;letter-spacing:.05em;
-    color:var(--accent2);background:var(--accent-dark);
-    border:1px solid rgba(34,197,94,.4);border-radius:999px;padding:6px 10px;white-space:nowrap;margin-top:2px;
-  }
-  .badge.warn{color:var(--warn);background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.45)}
-  .badge.danger{color:var(--danger);background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.45)}
-  .note{color:var(--muted);font-size:14.5px;line-height:1.5;margin:10px 0 0;padding-left:8px}
-  .compare{display:grid;grid-template-columns:1fr 1.15fr;gap:8px;margin:14px 0 0}
-  .compare div{background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:16px;padding:11px 12px}
+  .card:nth-child(2){animation-delay:.05s}.card:nth-child(3){animation-delay:.10s}
+  .card:nth-child(4){animation-delay:.15s}.card:nth-child(5){animation-delay:.20s}
+  .card:nth-child(6){animation-delay:.25s}
+  @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
+    background:linear-gradient(180deg,var(--fuchsia),var(--violet) 55%,transparent)}
+  .ghost{position:absolute;right:6px;top:-14px;font-size:96px;font-weight:900;line-height:1;
+    color:transparent;-webkit-text-stroke:1.5px rgba(167,139,250,.20);pointer-events:none;user-select:none}
+  .ex-kicker{color:var(--faint);font-size:11px;font-weight:850;letter-spacing:.14em;text-transform:uppercase;position:relative}
+  .ex-name{font-size:22px;font-weight:840;line-height:1.22;letter-spacing:-.02em;margin-top:4px;position:relative;max-width:88%}
+  .target-hero{margin-top:16px;border-radius:20px;padding:16px;position:relative;overflow:hidden;
+    background:linear-gradient(135deg, rgba(139,92,246,.34), rgba(192,38,211,.20));
+    border:1px solid rgba(167,139,250,.45)}
+  .target-hero::after{content:"";position:absolute;top:0;bottom:0;width:56px;left:-80px;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.20),transparent);
+    animation:shine 4.6s ease-in-out infinite}
+  @keyframes shine{0%,55%{left:-80px}85%,100%{left:calc(100% + 40px)}}
+  .target-label{color:#ddd6fe;font-size:11px;font-weight:850;letter-spacing:.13em;text-transform:uppercase}
+  .target-value{font-size:34px;font-weight:880;letter-spacing:-.03em;line-height:1.1;margin-top:3px;font-variant-numeric:tabular-nums}
+  .target-value small{font-size:16px;font-weight:750;color:var(--muted);letter-spacing:0}
+  .section-title{display:flex;align-items:center;gap:9px;color:var(--violet2);
+    font-size:11.5px;font-weight:850;letter-spacing:.13em;text-transform:uppercase;margin:18px 0 10px}
+  .section-title::after{content:"";flex:1;height:1px;
+    background:linear-gradient(90deg,rgba(167,139,250,.5),transparent)}
+  .warmup-list{display:grid;gap:8px}
+  .warmup-row{display:flex;align-items:center;gap:12px;background:var(--card2);
+    border:1px dashed rgba(196,181,253,.30);border-radius:16px;padding:12px 14px}
+  .warmup-num{flex:0 0 auto;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;
+    font-size:13px;font-weight:860;color:#fff;transform:rotate(-4deg);
+    background:linear-gradient(135deg,var(--violet),#c026d3);
+    box-shadow:0 7px 16px rgba(139,92,246,.42)}
+  .warmup-row strong{font-size:17.5px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .warmup-row span{margin-left:auto;color:var(--faint);font-size:11px;font-weight:820;letter-spacing:.08em;text-transform:uppercase}
+  .work-pills{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .work-pill{text-align:center;border-radius:16px;padding:13px 4px 11px;
+    background:rgba(139,92,246,.16);border:1px solid rgba(167,139,250,.42)}
+  .work-pill strong{display:block;font-size:19px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .work-pill span{display:block;margin-top:3px;color:var(--muted);font-size:10.5px;font-weight:830;letter-spacing:.09em;text-transform:uppercase}
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+  .compare div{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:11px 13px}
   .compare span{display:block;color:var(--faint);font-size:10.5px;font-weight:850;letter-spacing:.09em;text-transform:uppercase;margin-bottom:5px}
-  .compare strong{font-size:15.5px;line-height:1.4;font-variant-numeric:tabular-nums}
-  .compare .target{background:rgba(34,197,94,.10);border-color:rgba(34,197,94,.32)}
-  .compare .target strong{color:var(--accent2)}
-  .range{color:var(--faint);font-size:12.5px;margin:10px 0 0;padding-left:8px}
-  .sets{margin-top:14px;display:grid;gap:9px}
-  .set{display:grid;grid-template-columns:58px 1fr 1fr 1fr;gap:8px;align-items:stretch}
-  .check{
-    appearance:none;border:1.5px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);
-    color:transparent;border-radius:18px;font-size:27px;font-weight:900;cursor:pointer;min-height:96px;
-    transition:background .2s,border-color .2s,color .2s;
-  }
-  .set.checked .check{background:linear-gradient(180deg,var(--accent2),var(--accent));
-    border-color:var(--accent);color:#04150a;box-shadow:0 10px 24px rgba(34,197,94,.28)}
-  .set.checked .field{opacity:.52}
-  .field{
-    background:var(--card2);border:1px solid var(--line);border-radius:18px;
-    padding:9px 8px 7px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-width:0;
-  }
-  .field label{color:var(--faint);font-size:10px;font-weight:850;letter-spacing:.1em;text-transform:uppercase}
-  .field input{
-    width:100%;background:transparent;border:0;outline:0;color:var(--text);text-align:center;
-    font-size:23px;font-weight:820;padding:3px 0 5px;font-variant-numeric:tabular-nums;letter-spacing:-.02em;
-  }
-  .field input:focus{color:var(--accent2)}
-  .field input::placeholder{color:var(--faint)}
-  .steppers{display:grid;grid-template-columns:1fr 1fr;gap:5px;width:100%}
-  .steppers button{
-    appearance:none;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.06);
-    color:var(--muted);border-radius:10px;min-height:34px;font-size:17px;font-weight:800;cursor:pointer;line-height:1;
-  }
-  .steppers button:active{background:rgba(34,197,94,.22);color:var(--accent2)}
-  .correction{
-    display:none;margin-top:12px;border:1px solid rgba(245,158,11,.55);
-    background:rgba(245,158,11,.12);color:#fde68a;border-radius:16px;padding:13px 14px;
-    font-size:14.5px;line-height:1.55;font-weight:650;
-  }
-  .correction.show{display:block;animation:rise .3s ease both}
-  .warmup{margin-top:14px}
-  .warmup-title{color:var(--faint);font-size:11px;font-weight:850;letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px 8px}
-  .warmup-set{display:grid;grid-template-columns:58px 1fr;gap:8px;align-items:stretch;margin-bottom:8px}
-  .warmup-set .check{min-height:58px;font-size:22px;border-radius:16px}
-  .warmup-set.checked .check{background:linear-gradient(180deg,var(--accent2),var(--accent));border-color:var(--accent);color:#04150a}
-  .warmup-set.checked .warmup-value{opacity:.52}
-  .warmup-value{display:flex;align-items:center;justify-content:space-between;gap:10px;
-    background:rgba(255,255,255,.045);border:1px dashed rgba(255,255,255,.16);border-radius:16px;padding:0 16px}
-  .warmup-value strong{font-size:19px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-  .warmup-value span{color:var(--faint);font-size:11px;font-weight:850;letter-spacing:.09em;text-transform:uppercase}
-  .sets-title{color:var(--accent2);font-size:11px;font-weight:850;letter-spacing:.12em;text-transform:uppercase;margin:16px 0 8px 8px}
-  .error{border:1px solid rgba(239,68,68,.55);background:rgba(239,68,68,.12);color:#fecaca;
+  .compare strong{font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums}
+  footer{color:var(--faint);font-size:13px;line-height:1.6;text-align:center;padding:14px 18px 0;
+    animation:rise .5s .3s cubic-bezier(.2,.8,.2,1) both}
+  .error{border:1px solid rgba(232,121,249,.55);background:rgba(192,38,211,.14);color:#fae8ff;
     border-radius:var(--radius);padding:18px;line-height:1.55}
   @media (max-width:380px){
     body{padding-inline:12px}
-    .set{grid-template-columns:50px 1fr 1fr 1fr;gap:6px}
-    .field input{font-size:20px}
-    .ex-name{font-size:19px}
-    h1{font-size:38px}
+    h1{font-size:41px}.hero-plan{font-size:35px}.target-value{font-size:30px}
+    .ex-name{font-size:20px}.work-pill strong{font-size:17px}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -169,30 +154,24 @@
 </style>
 </head>
 <body>
+<div class="aurora" aria-hidden="true"></div>
+<div class="pattern" aria-hidden="true"></div>
+
 <header>
-  <div class="eyebrow">Hevy · Push / Pull</div>
-  <h1>Progresja<span class="dot">.</span></h1>
+  <div class="eyebrow">Hevy · Push / Pull · Informator</div>
+  <h1>Progresja</h1>
   <div class="meta" id="meta">Wczytuję dane z Muse…</div>
-  <section class="hero" aria-label="Postęp treningu">
-    <div class="hero-top">
-      <div>
-        <div class="hero-label">Dzisiejszy trening</div>
-        <div class="hero-plan" id="heroPlan">—</div>
-      </div>
-      <div class="hero-pct" id="heroPct">0%</div>
-    </div>
+  <section class="hero" aria-label="Dzisiejszy trening">
+    <div class="hero-label">Dzisiejszy trening</div>
+    <div class="hero-plan" id="heroPlan">—</div>
     <div class="hero-sub" id="heroSub">Ładowanie celów…</div>
-    <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
-    <div class="hero-foot">
-      <div class="hero-count" id="heroCount"></div>
-      <button type="button" class="reset" id="resetDay">Wyczyść odhaczenia</button>
-    </div>
+    <div class="hero-stats" id="heroStats"></div>
   </section>
 </header>
 
 <nav class="plans" id="plans" aria-label="Wybór planu treningowego"></nav>
 <main id="app"><p class="meta">Ładowanie celów na dziś…</p></main>
-
+<footer>To tylko informator z celami na trening.<br>Serie i RPE zapisuj jak zawsze w Hevy.</footer>
 
 <script>
 "use strict";
@@ -205,32 +184,6 @@ const fmtW = w => Number.isInteger(w) ? String(w) : String(w).replace(".", ",");
 const fmtSets = sets => sets.map(s => `${fmtW(s.w)}×${s.r}`).join(" · ");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-function badgeClass(badge){
-  const b = (badge || "").toUpperCase();
-  if (b.includes("STOP") || b.includes("COFNI") || b.includes("BACKOFF")) return "badge danger";
-  if (b.includes("STAGNACJA") || b.includes("ZAMRO") || b.includes("UTRZYMANIE") || b.includes("HOLD")) return "badge warn";
-  return "badge";
-}
-function storageKey(){ return `progresja:${DATA.updated_at}:${currentPlan}`; }
-function loadState(){
-  try { return JSON.parse(localStorage.getItem(storageKey()) || "{}"); }
-  catch { return {}; }
-}
-function saveState(state){
-  try { localStorage.setItem(storageKey(), JSON.stringify(state)); } catch {}
-}
-
-function updateProgress(){
-  const rows = [...document.querySelectorAll(".set, .warmup-set")];
-  const done = rows.filter(r => r.classList.contains("checked")).length;
-  const pct = rows.length ? Math.round(100 * done / rows.length) : 0;
-  $("#heroPct").textContent = `${pct}%`;
-  $("#progressFill").style.width = `${pct}%`;
-  $("#heroCount").textContent = rows.length
-    ? (done === rows.length ? "Trening ukończony. Dobra robota." : `${done} z ${rows.length} serii odhaczonych`)
-    : "";
-}
-
 function parseWarmup(text){
   if (!text || text === "brak rozgrzewki") return [];
   return text.split("→").map(part => part.trim()).filter(Boolean).map(part => {
@@ -238,6 +191,7 @@ function parseWarmup(text){
     return m ? {w: m[1].replace(".", ","), r: m[2]} : {w: part, r: ""};
   });
 }
+
 function renderPlans(){
   $("#plans").innerHTML = PLAN_ORDER.map(name =>
     `<button type="button" data-plan="${esc(name)}" class="${name === currentPlan ? "active" : ""}">${esc(name)}</button>`
@@ -251,19 +205,6 @@ function renderPlans(){
   });
 }
 
-function fieldHTML(label, field, value, step, placeholder=""){
-  return `
-    <div class="field">
-      <label>${label}</label>
-      <input inputmode="decimal" type="number" step="${step}" min="0" ${field === "rpe" ? 'max="10"' : ""}
-             data-field="${field}" value="${value}" placeholder="${placeholder}">
-      <div class="steppers">
-        <button type="button" data-step="${field}:-1" aria-label="Zmniejsz ${label}">−</button>
-        <button type="button" data-step="${field}:1" aria-label="Zwiększ ${label}">+</button>
-      </div>
-    </div>`;
-}
-
 function render(){
   renderPlans();
   const plan = DATA.plans[currentPlan];
@@ -272,157 +213,54 @@ function render(){
   $("#heroPlan").textContent = currentPlan;
   if (!plan){
     $("#heroSub").textContent = "";
+    $("#heroStats").innerHTML = "";
     $("#app").innerHTML = `<div class="error">Brak danych dla planu ${esc(currentPlan)} w data.json.</div>`;
-    updateProgress();
     return;
   }
   $("#heroSub").textContent = `Baza z ostatniej sesji ${plan.title}: ${plan.base_date}`;
-  plan.exercises.forEach(ex => {
-    if (!ex.target) ex.target = Array.from({length: ex.sets || 3}, () => ({w: ex.weight, r: ex.reps}));
-    if (!ex.badge) ex.badge = `${ex.sets || 3} × ${ex.reps} × ${fmtW(ex.weight)} kg`;
-    if (!ex.note) ex.note = `Cel roboczy: ${ex.sets || 3} × ${ex.reps} × ${fmtW(ex.weight)} kg (docelowe RPE ≤ ${fmtW(ex.target_rpe_max || 8.5)})`;
-  });
-  const state = loadState();
+  const workSets = plan.exercises.reduce((sum, ex) => sum + (ex.sets || 3), 0);
+  $("#heroStats").innerHTML =
+    `<span>${plan.exercises.length} ćwiczeń</span><span>${workSets} serii roboczych</span><span>RPE ≤ 8,5</span>`;
 
-  $("#app").innerHTML = plan.exercises.map((ex, ei) => `
-    <article class="card" data-exercise="${ei}">
-      <div class="ex-head">
-        <div>
-          <div class="ex-kicker">Ćwiczenie ${ei + 1} z ${plan.exercises.length}</div>
-          <div class="ex-name">${esc(ex.name)}</div>
-        </div>
-        <div class="${badgeClass(ex.badge)}">${esc(ex.badge)}</div>
+  $("#app").innerHTML = plan.exercises.map((ex, ei) => {
+    const sets = ex.sets || 3;
+    const warmup = parseWarmup(ex.warmup);
+    return `
+    <article class="card">
+      <div class="ghost" aria-hidden="true">${ei + 1}</div>
+      <div class="ex-kicker">Ćwiczenie ${ei + 1} z ${plan.exercises.length}</div>
+      <div class="ex-name">${esc(ex.name)}</div>
+
+      <div class="target-hero">
+        <div class="target-label">Cel roboczy</div>
+        <div class="target-value">${sets} × ${ex.reps} × ${fmtW(ex.weight)} kg <small>RPE ≤ ${fmtW(ex.target_rpe_max || 8.5)}</small></div>
       </div>
-      <p class="note">${esc(ex.note)}</p>
-      <div class="compare">
-        <div><span>Poprzednio</span><strong>${esc(fmtSets(ex.last))}</strong></div>
-        <div class="target"><span>Cel na dziś</span><strong>${esc(fmtSets(ex.target))}</strong></div>
-      </div>
-      <div class="range">Widełki: ${esc(ex.range)} powt. · skok ciężaru: ${fmtW(ex.step)} kg</div>
-      ${parseWarmup(ex.warmup).length ? `
-      <div class="warmup">
-        <div class="warmup-title">Rozgrzewka</div>
-        ${parseWarmup(ex.warmup).map((ws, wi) => `
-        <div class="warmup-set ${(state[`w:${ei}:${wi}`] || {}).done ? "checked" : ""}" data-warmup="${wi}">
-          <button type="button" class="check" aria-label="Odhacz serię rozgrzewkową ${wi + 1}">✓</button>
-          <div class="warmup-value"><strong>${esc(ws.w)} kg × ${esc(ws.r)}</strong><span>rozgrzewka ${wi + 1}</span></div>
+
+      ${warmup.length ? `
+      <div class="section-title">Rozgrzewka</div>
+      <div class="warmup-list">
+        ${warmup.map((ws, wi) => `
+        <div class="warmup-row">
+          <div class="warmup-num">${wi + 1}</div>
+          <strong>${esc(ws.w)} kg × ${esc(ws.r)}</strong>
+          <span>rozgrzewka</span>
         </div>`).join("")}
       </div>` : ""}
-      <div class="sets-title">Serie robocze</div>
-      <div class="sets">
-        ${ex.target.map((t, si) => {
-          const saved = state[`${ei}:${si}`] || {};
-          const w = saved.w ?? t.w, r = saved.r ?? t.r, rpe = saved.rpe ?? "";
-          return `
-          <div class="set ${saved.done ? "checked" : ""}" data-set="${si}">
-            <button type="button" class="check" aria-label="Odhacz serię ${si + 1}">✓</button>
-            ${fieldHTML("kg", "w", w, ex.step)}
-            ${fieldHTML("powt.", "r", r, 1)}
-            ${fieldHTML("RPE", "rpe", rpe, 0.5, "—")}
-          </div>`;
-        }).join("")}
+
+      <div class="section-title">Serie robocze</div>
+      <div class="work-pills">
+        ${Array.from({length: sets}, (_, si) => `
+        <div class="work-pill"><strong>${fmtW(ex.weight)} kg × ${ex.reps}</strong><span>seria ${si + 1}</span></div>`).join("")}
       </div>
-      <div class="correction" role="alert"></div>
-    </article>
-  `).join("");
 
-  document.querySelectorAll(".card").forEach(card => wireCard(card, plan));
-  updateProgress();
+      <div class="compare">
+        <div><span>Poprzednio</span><strong>${esc(fmtSets(ex.last))}</strong></div>
+        <div><span>Widełki · skok</span><strong>${esc(ex.range)} powt. · ${fmtW(ex.step)} kg</strong></div>
+      </div>
+    </article>`;
+  }).join("");
 }
 
-function wireCard(card, plan){
-  const ei = Number(card.dataset.exercise);
-  const ex = plan.exercises[ei];
-
-  const persist = () => {
-    const state = loadState();
-    card.querySelectorAll(".set").forEach(row => {
-      const get = f => row.querySelector(`[data-field="${f}"]`).value;
-      state[`${ei}:${row.dataset.set}`] = {
-        done: row.classList.contains("checked"),
-        w: get("w") === "" ? null : Number(get("w")),
-        r: get("r") === "" ? null : Number(get("r")),
-        rpe: get("rpe") === "" ? null : Number(get("rpe"))
-      };
-    });
-    card.querySelectorAll(".warmup-set").forEach(row => {
-      state[`w:${ei}:${row.dataset.warmup}`] = {done: row.classList.contains("checked")};
-    });
-    saveState(state);
-    card.classList.toggle("done",
-      [...card.querySelectorAll(".set")].every(r => r.classList.contains("checked")));
-    updateProgress();
-  };
-
-  const applyCorrector = () => {
-    const rows = [...card.querySelectorAll(".set")];
-    const box = card.querySelector(".correction");
-    let warning = null;
-    rows.forEach((row, si) => {
-      const rpe = Number(row.querySelector('[data-field="rpe"]').value);
-      if (!(rpe >= 9.5)) return;
-      const pct = rpe >= 10 ? 0.075 : 0.05;
-      const currentW = Number(row.querySelector('[data-field="w"]').value) || ex.target[si].w;
-      const reduced = Math.max(0, Math.floor((currentW * (1 - pct)) / ex.step) * ex.step);
-      const remaining = rows.slice(si + 1).filter(r => !r.classList.contains("checked"));
-      remaining.forEach(r => {
-        r.querySelector('[data-field="w"]').value = Number(reduced.toFixed(2));
-      });
-      warning = remaining.length
-        ? `⚠️ RPE ${fmtW(rpe)} w serii ${si + 1} — obniż ciężar o ${pct === 0.075 ? "7,5" : "5"}% ` +
-          `na pozostałe serie: ${fmtW(currentW)} kg → ${fmtW(Number(reduced.toFixed(2)))} kg ` +
-          `(zaokrąglone do skoku ${fmtW(ex.step)} kg). Wartości poniżej zostały już przeliczone.`
-        : `⚠️ RPE ${fmtW(rpe)} w serii ${si + 1} — to była ostatnia seria. ` +
-          `Na następny trening rozważ ${fmtW(Number(reduced.toFixed(2)))} kg zamiast ${fmtW(currentW)} kg.`;
-    });
-    box.textContent = warning || "";
-    box.classList.toggle("show", Boolean(warning));
-  };
-
-  card.querySelectorAll(".warmup-set").forEach(row => {
-    row.querySelector(".check").addEventListener("click", () => {
-      row.classList.toggle("checked");
-      if (row.classList.contains("checked") && navigator.vibrate) navigator.vibrate(25);
-      persist();
-    });
-  });
-  card.querySelectorAll(".set").forEach(row => {
-    row.querySelector(".check").addEventListener("click", () => {
-      row.classList.toggle("checked");
-      if (row.classList.contains("checked") && navigator.vibrate) navigator.vibrate(35);
-      applyCorrector(); persist();
-    });
-    row.querySelectorAll("input").forEach(input => {
-      input.addEventListener("input", () => { applyCorrector(); persist(); });
-      input.addEventListener("focus", () => input.select());
-    });
-    row.querySelectorAll("[data-step]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const [field, dirRaw] = btn.dataset.step.split(":");
-        const dir = Number(dirRaw);
-        const input = row.querySelector(`[data-field="${field}"]`);
-        const delta = field === "w" ? ex.step : field === "r" ? 1 : 0.5;
-        let value = input.value === "" ? (field === "rpe" ? 8 : 0) : Number(input.value);
-        value = Math.max(0, value + dir * delta);
-        if (field === "rpe") value = Math.min(10, value);
-        input.value = Number(value.toFixed(2));
-        if (navigator.vibrate) navigator.vibrate(12);
-        applyCorrector(); persist();
-      });
-    });
-  });
-
-  applyCorrector();
-  persist();
-}
-
-$("#resetDay").addEventListener("click", () => {
-  if (!DATA) return;
-  try { localStorage.removeItem(storageKey()); } catch {}
-  render();
-});
-
-/* ---------- Dane ---------- */
 fetch(`./data.json?t=${Date.now()}`, {cache: "no-store"})
   .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
   .then(data => {
@@ -438,7 +276,6 @@ fetch(`./data.json?t=${Date.now()}`, {cache: "no-store"})
       `Sprawdź, czy obok index.html leży aktualny plik data.json wygenerowany przez progression_coach.py.</div>`;
   });
 
-/* ---------- Offline (service worker) ---------- */
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./sw.js").catch(() => {});

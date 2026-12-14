@@ -3,7 +3,7 @@
 // Progresja — offline shell. Data (data.json) and page navigations are
 // network-first so a fresh report always wins when there is coverage;
 // the cached copy is only a fallback for the gym basement.
-const CACHE = "progresja-v2";
+const CACHE = "progresja-v3";
 const SHELL = [
   "./",
   "./index.html",
