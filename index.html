@@ -107,45 +107,37 @@
     color:transparent;-webkit-text-stroke:1.5px rgba(167,139,250,.20);pointer-events:none;user-select:none}
   .ex-kicker{color:var(--faint);font-size:11px;font-weight:850;letter-spacing:.14em;text-transform:uppercase;position:relative}
   .ex-name{font-size:22px;font-weight:840;line-height:1.22;letter-spacing:-.02em;margin-top:4px;position:relative;max-width:88%}
-  .target-hero{margin-top:16px;border-radius:20px;padding:16px;position:relative;overflow:hidden;
-    background:linear-gradient(135deg, rgba(139,92,246,.34), rgba(192,38,211,.20));
-    border:1px solid rgba(167,139,250,.45)}
-  .target-hero::after{content:"";position:absolute;top:0;bottom:0;width:56px;left:-80px;
-    background:linear-gradient(100deg,transparent,rgba(255,255,255,.20),transparent);
+  .work-title{display:flex;align-items:center;gap:9px;color:var(--fuchsia);
+    font-size:12px;font-weight:880;letter-spacing:.14em;text-transform:uppercase;margin:18px 0 10px}
+  .work-title::after{content:"";flex:1;height:1px;
+    background:linear-gradient(90deg,rgba(232,121,249,.65),transparent)}
+  .work-pills{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+  .work-pill{position:relative;overflow:hidden;text-align:center;border-radius:20px;padding:18px 4px 14px;
+    background:linear-gradient(150deg, rgba(139,92,246,.55), rgba(192,38,211,.38));
+    border:1px solid rgba(196,181,253,.55);
+    box-shadow:0 14px 30px rgba(139,92,246,.35), inset 0 1px 0 rgba(255,255,255,.30)}
+  .work-pill::after{content:"";position:absolute;top:0;bottom:0;width:44px;left:-70px;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);
     animation:shine 4.6s ease-in-out infinite}
-  @keyframes shine{0%,55%{left:-80px}85%,100%{left:calc(100% + 40px)}}
-  .target-label{color:#ddd6fe;font-size:11px;font-weight:850;letter-spacing:.13em;text-transform:uppercase}
-  .target-value{font-size:34px;font-weight:880;letter-spacing:-.03em;line-height:1.1;margin-top:3px;font-variant-numeric:tabular-nums}
-  .target-value small{font-size:16px;font-weight:750;color:var(--muted);letter-spacing:0}
-  .section-title{display:flex;align-items:center;gap:9px;color:var(--violet2);
-    font-size:11.5px;font-weight:850;letter-spacing:.13em;text-transform:uppercase;margin:18px 0 10px}
-  .section-title::after{content:"";flex:1;height:1px;
-    background:linear-gradient(90deg,rgba(167,139,250,.5),transparent)}
-  .warmup-list{display:grid;gap:8px}
-  .warmup-row{display:flex;align-items:center;gap:12px;background:var(--card2);
-    border:1px dashed rgba(196,181,253,.30);border-radius:16px;padding:12px 14px}
-  .warmup-num{flex:0 0 auto;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;
-    font-size:13px;font-weight:860;color:#fff;transform:rotate(-4deg);
-    background:linear-gradient(135deg,var(--violet),#c026d3);
-    box-shadow:0 7px 16px rgba(139,92,246,.42)}
-  .warmup-row strong{font-size:17.5px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-  .warmup-row span{margin-left:auto;color:var(--faint);font-size:11px;font-weight:820;letter-spacing:.08em;text-transform:uppercase}
-  .work-pills{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-  .work-pill{text-align:center;border-radius:16px;padding:13px 4px 11px;
-    background:rgba(139,92,246,.16);border:1px solid rgba(167,139,250,.42)}
-  .work-pill strong{display:block;font-size:19px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-  .work-pill span{display:block;margin-top:3px;color:var(--muted);font-size:10.5px;font-weight:830;letter-spacing:.09em;text-transform:uppercase}
-  .compare{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-  .compare div{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:11px 13px}
-  .compare span{display:block;color:var(--faint);font-size:10.5px;font-weight:850;letter-spacing:.09em;text-transform:uppercase;margin-bottom:5px}
-  .compare strong{font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums}
+  .work-pill:nth-child(2)::after{animation-delay:.35s}
+  .work-pill:nth-child(3)::after{animation-delay:.7s}
+  @keyframes shine{0%,55%{left:-70px}85%,100%{left:calc(100% + 30px)}}
+  .work-pill strong{display:block;font-size:23px;font-weight:880;font-variant-numeric:tabular-nums;letter-spacing:-.025em;line-height:1.12}
+  .work-pill span{display:block;margin-top:5px;color:#e9d5ff;font-size:10.5px;font-weight:850;letter-spacing:.1em;text-transform:uppercase}
+  .work-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+  .work-meta span{background:rgba(139,92,246,.16);border:1px solid rgba(167,139,250,.38);
+    border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:780;color:#ede9fe;white-space:nowrap}
+  .warmup-line{margin-top:16px;padding-top:13px;border-top:1px dashed rgba(196,181,253,.22);
+    color:var(--faint);font-size:13.5px;line-height:1.65;font-variant-numeric:tabular-nums}
+  .warmup-line b{color:var(--muted);font-size:10.5px;font-weight:850;letter-spacing:.11em;text-transform:uppercase;margin-right:8px}
+  .prev-line{margin-top:7px;color:rgba(157,139,199,.78);font-size:12.5px;line-height:1.55;font-variant-numeric:tabular-nums}
   footer{color:var(--faint);font-size:13px;line-height:1.6;text-align:center;padding:14px 18px 0;
     animation:rise .5s .3s cubic-bezier(.2,.8,.2,1) both}
   .error{border:1px solid rgba(232,121,249,.55);background:rgba(192,38,211,.14);color:#fae8ff;
     border-radius:var(--radius);padding:18px;line-height:1.55}
   @media (max-width:380px){
     body{padding-inline:12px}
-    h1{font-size:41px}.hero-plan{font-size:35px}.target-value{font-size:30px}
+    h1{font-size:41px}.hero-plan{font-size:35px}.work-pill strong{font-size:20px}
     .ex-name{font-size:20px}.work-pill strong{font-size:17px}
   }
   @media (prefers-reduced-motion:reduce){
@@ -231,32 +223,20 @@ function render(){
       <div class="ex-kicker">Ćwiczenie ${ei + 1} z ${plan.exercises.length}</div>
       <div class="ex-name">${esc(ex.name)}</div>
 
-      <div class="target-hero">
-        <div class="target-label">Cel roboczy</div>
-        <div class="target-value">${sets} × ${ex.reps} × ${fmtW(ex.weight)} kg <small>RPE ≤ ${fmtW(ex.target_rpe_max || 8.5)}</small></div>
+      <div class="work-title">Serie robocze · ${sets} × równo</div>
+      <div class="work-pills">
+        ${Array.from({length: sets}, (_, si) => `
+        <div class="work-pill"><strong>${fmtW(ex.weight)} kg<br>× ${ex.reps}</strong><span>seria ${si + 1}</span></div>`).join("")}
+      </div>
+      <div class="work-meta">
+        <span>RPE ≤ ${fmtW(ex.target_rpe_max || 8.5)}</span>
+        <span>Widełki ${esc(ex.range)} powt.</span>
+        <span>Skok ${fmtW(ex.step)} kg</span>
       </div>
 
       ${warmup.length ? `
-      <div class="section-title">Rozgrzewka</div>
-      <div class="warmup-list">
-        ${warmup.map((ws, wi) => `
-        <div class="warmup-row">
-          <div class="warmup-num">${wi + 1}</div>
-          <strong>${esc(ws.w)} kg × ${esc(ws.r)}</strong>
-          <span>rozgrzewka</span>
-        </div>`).join("")}
-      </div>` : ""}
-
-      <div class="section-title">Serie robocze</div>
-      <div class="work-pills">
-        ${Array.from({length: sets}, (_, si) => `
-        <div class="work-pill"><strong>${fmtW(ex.weight)} kg × ${ex.reps}</strong><span>seria ${si + 1}</span></div>`).join("")}
-      </div>
-
-      <div class="compare">
-        <div><span>Poprzednio</span><strong>${esc(fmtSets(ex.last))}</strong></div>
-        <div><span>Widełki · skok</span><strong>${esc(ex.range)} powt. · ${fmtW(ex.step)} kg</strong></div>
-      </div>
+      <div class="warmup-line"><b>Rozgrzewka</b>${warmup.map(ws => `${esc(ws.w)} kg × ${esc(ws.r)}`).join(" &nbsp;→&nbsp; ")}</div>` : ""}
+      <div class="prev-line">Poprzednio: ${esc(fmtSets(ex.last))}</div>
     </article>`;
   }).join("");
 }
