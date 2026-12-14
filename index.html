@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Progresja</title>
-<meta name="description" content="Cele treningowe Push/Pull z Hevy — progresja, RPE i stoper przerwy.">
+<meta name="description" content="Cele treningowe Push/Pull z Hevy — rozgrzewka, progresja i RPE.">
 <meta name="theme-color" content="#09090b">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Progresja">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <style>
   :root{
     --bg:#09090b; --card:rgba(24,24,27,.82); --card2:rgba(39,39,42,.72);
@@ -30,7 +30,7 @@
       radial-gradient(560px 380px at 85% -80px, rgba(34,197,94,.20), transparent 62%),
       radial-gradient(480px 340px at -120px 260px, rgba(34,197,94,.08), transparent 60%),
       var(--bg);
-    padding:calc(env(safe-area-inset-top) + 18px) 16px calc(env(safe-area-inset-bottom) + 168px);
+    padding:calc(env(safe-area-inset-top) + 18px) 16px calc(env(safe-area-inset-bottom) + 32px);
     max-width:640px;margin-inline:auto;
   }
   button{font:inherit;touch-action:manipulation;user-select:none;-webkit-user-select:none}
@@ -143,36 +143,19 @@
     font-size:14.5px;line-height:1.55;font-weight:650;
   }
   .correction.show{display:block;animation:rise .3s ease both}
+  .warmup{margin-top:14px}
+  .warmup-title{color:var(--faint);font-size:11px;font-weight:850;letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px 8px}
+  .warmup-set{display:grid;grid-template-columns:58px 1fr;gap:8px;align-items:stretch;margin-bottom:8px}
+  .warmup-set .check{min-height:58px;font-size:22px;border-radius:16px}
+  .warmup-set.checked .check{background:linear-gradient(180deg,var(--accent2),var(--accent));border-color:var(--accent);color:#04150a}
+  .warmup-set.checked .warmup-value{opacity:.52}
+  .warmup-value{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    background:rgba(255,255,255,.045);border:1px dashed rgba(255,255,255,.16);border-radius:16px;padding:0 16px}
+  .warmup-value strong{font-size:19px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .warmup-value span{color:var(--faint);font-size:11px;font-weight:850;letter-spacing:.09em;text-transform:uppercase}
+  .sets-title{color:var(--accent2);font-size:11px;font-weight:850;letter-spacing:.12em;text-transform:uppercase;margin:16px 0 8px 8px}
   .error{border:1px solid rgba(239,68,68,.55);background:rgba(239,68,68,.12);color:#fecaca;
     border-radius:var(--radius);padding:18px;line-height:1.55}
-  .timer{
-    position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:40;
-    max-width:616px;margin:0 auto;border:1px solid rgba(255,255,255,.12);border-radius:26px;
-    padding:14px 16px 14px;background:rgba(18,18,21,.90);
-    backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);
-    box-shadow:0 22px 54px rgba(0,0,0,.55);
-  }
-  .timer-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-  .timer-label{color:var(--muted);font-size:11px;font-weight:850;letter-spacing:.12em;text-transform:uppercase}
-  .auto{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12px;font-weight:700;cursor:pointer}
-  .auto input{appearance:none;width:42px;height:25px;border-radius:99px;background:rgba(255,255,255,.14);
-    position:relative;cursor:pointer;transition:background .2s;margin:0}
-  .auto input::after{content:"";position:absolute;top:3px;left:3px;width:19px;height:19px;border-radius:50%;
-    background:#fff;transition:transform .2s}
-  .auto input:checked{background:var(--accent)}
-  .auto input:checked::after{transform:translateX(17px)}
-  .timer-time{font-size:40px;font-weight:860;font-variant-numeric:tabular-nums;line-height:1;letter-spacing:-.03em}
-  .timer-time.finished{color:var(--accent2)}
-  .timer-bar{height:7px;background:rgba(255,255,255,.10);border-radius:99px;overflow:hidden;margin:11px 0 12px}
-  .timer-fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));
-    border-radius:99px;transition:width .25s linear}
-  .timer-btns{display:grid;grid-template-columns:1fr 1fr 1fr 1.15fr;gap:8px}
-  .timer-btns button{
-    appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--text);
-    border-radius:16px;padding:14px 2px;font-size:16.5px;font-weight:850;cursor:pointer;min-height:56px;
-  }
-  .timer-btns button.primary{background:linear-gradient(180deg,var(--accent2),var(--accent));
-    border-color:var(--accent);color:#04150a}
   @media (max-width:380px){
     body{padding-inline:12px}
     .set{grid-template-columns:50px 1fr 1fr 1fr;gap:6px}
@@ -210,24 +193,6 @@
 <nav class="plans" id="plans" aria-label="Wybór planu treningowego"></nav>
 <main id="app"><p class="meta">Ładowanie celów na dziś…</p></main>
 
-<section class="timer" aria-label="Stoper przerwy">
-  <div class="timer-top">
-    <div>
-      <div class="timer-label">Przerwa</div>
-      <label class="auto" style="margin-top:7px">
-        <input type="checkbox" id="autoTimer"> auto-stoper 2m po serii
-      </label>
-    </div>
-    <div class="timer-time" id="timerTime">0:00</div>
-  </div>
-  <div class="timer-bar"><div class="timer-fill" id="timerFill"></div></div>
-  <div class="timer-btns">
-    <button type="button" data-seconds="90">90s</button>
-    <button type="button" data-seconds="120">2m</button>
-    <button type="button" data-seconds="180">3m</button>
-    <button type="button" id="timerToggle" class="primary">Stop</button>
-  </div>
-</section>
 
 <script>
 "use strict";
@@ -256,7 +221,7 @@ function saveState(state){
 }
 
 function updateProgress(){
-  const rows = [...document.querySelectorAll(".set")];
+  const rows = [...document.querySelectorAll(".set, .warmup-set")];
   const done = rows.filter(r => r.classList.contains("checked")).length;
   const pct = rows.length ? Math.round(100 * done / rows.length) : 0;
   $("#heroPct").textContent = `${pct}%`;
@@ -266,6 +231,13 @@ function updateProgress(){
     : "";
 }
 
+function parseWarmup(text){
+  if (!text || text === "brak rozgrzewki") return [];
+  return text.split("→").map(part => part.trim()).filter(Boolean).map(part => {
+    const m = part.match(/^([\d.,]+)\s*kg\s*×\s*(.+)$/);
+    return m ? {w: m[1].replace(".", ","), r: m[2]} : {w: part, r: ""};
+  });
+}
 function renderPlans(){
   $("#plans").innerHTML = PLAN_ORDER.map(name =>
     `<button type="button" data-plan="${esc(name)}" class="${name === currentPlan ? "active" : ""}">${esc(name)}</button>`
@@ -308,7 +280,7 @@ function render(){
   plan.exercises.forEach(ex => {
     if (!ex.target) ex.target = Array.from({length: ex.sets || 3}, () => ({w: ex.weight, r: ex.reps}));
     if (!ex.badge) ex.badge = `${ex.sets || 3} × ${ex.reps} × ${fmtW(ex.weight)} kg`;
-    if (!ex.note) ex.note = `Rozgrzewka: ${ex.warmup} · Cel roboczy: ${ex.sets || 3} × ${ex.reps} × ${fmtW(ex.weight)} kg (docelowe RPE ≤ ${fmtW(ex.target_rpe_max || 8.5)})`;
+    if (!ex.note) ex.note = `Cel roboczy: ${ex.sets || 3} × ${ex.reps} × ${fmtW(ex.weight)} kg (docelowe RPE ≤ ${fmtW(ex.target_rpe_max || 8.5)})`;
   });
   const state = loadState();
 
@@ -327,6 +299,16 @@ function render(){
         <div class="target"><span>Cel na dziś</span><strong>${esc(fmtSets(ex.target))}</strong></div>
       </div>
       <div class="range">Widełki: ${esc(ex.range)} powt. · skok ciężaru: ${fmtW(ex.step)} kg</div>
+      ${parseWarmup(ex.warmup).length ? `
+      <div class="warmup">
+        <div class="warmup-title">Rozgrzewka</div>
+        ${parseWarmup(ex.warmup).map((ws, wi) => `
+        <div class="warmup-set ${(state[`w:${ei}:${wi}`] || {}).done ? "checked" : ""}" data-warmup="${wi}">
+          <button type="button" class="check" aria-label="Odhacz serię rozgrzewkową ${wi + 1}">✓</button>
+          <div class="warmup-value"><strong>${esc(ws.w)} kg × ${esc(ws.r)}</strong><span>rozgrzewka ${wi + 1}</span></div>
+        </div>`).join("")}
+      </div>` : ""}
+      <div class="sets-title">Serie robocze</div>
       <div class="sets">
         ${ex.target.map((t, si) => {
           const saved = state[`${ei}:${si}`] || {};
@@ -363,6 +345,9 @@ function wireCard(card, plan){
         rpe: get("rpe") === "" ? null : Number(get("rpe"))
       };
     });
+    card.querySelectorAll(".warmup-set").forEach(row => {
+      state[`w:${ei}:${row.dataset.warmup}`] = {done: row.classList.contains("checked")};
+    });
     saveState(state);
     card.classList.toggle("done",
       [...card.querySelectorAll(".set")].every(r => r.classList.contains("checked")));
@@ -394,13 +379,17 @@ function wireCard(card, plan){
     box.classList.toggle("show", Boolean(warning));
   };
 
+  card.querySelectorAll(".warmup-set").forEach(row => {
+    row.querySelector(".check").addEventListener("click", () => {
+      row.classList.toggle("checked");
+      if (row.classList.contains("checked") && navigator.vibrate) navigator.vibrate(25);
+      persist();
+    });
+  });
   card.querySelectorAll(".set").forEach(row => {
     row.querySelector(".check").addEventListener("click", () => {
       row.classList.toggle("checked");
-      if (row.classList.contains("checked")){
-        if (navigator.vibrate) navigator.vibrate(35);
-        if ($("#autoTimer").checked) startTimer(120);
-      }
+      if (row.classList.contains("checked") && navigator.vibrate) navigator.vibrate(35);
       applyCorrector(); persist();
     });
     row.querySelectorAll("input").forEach(input => {
@@ -433,56 +422,6 @@ $("#resetDay").addEventListener("click", () => {
   render();
 });
 
-/* ---------- Stoper przerwy ---------- */
-let timerTotal = 0, timerLeft = 0, timerId = null, audioCtx = null;
-const timeEl = $("#timerTime"), fillEl = $("#timerFill"), toggleBtn = $("#timerToggle");
-const autoToggle = $("#autoTimer");
-try { autoToggle.checked = localStorage.getItem("progresja:autoTimer") === "1"; } catch {}
-autoToggle.addEventListener("change", () => {
-  try { localStorage.setItem("progresja:autoTimer", autoToggle.checked ? "1" : "0"); } catch {}
-});
-
-function drawTimer(){
-  const m = Math.floor(timerLeft / 60), s = timerLeft % 60;
-  timeEl.textContent = `${m}:${String(s).padStart(2, "0")}`;
-  fillEl.style.width = timerTotal ? `${100 * (1 - timerLeft / timerTotal)}%` : "0";
-  toggleBtn.textContent = timerId ? "Stop" : (timerLeft > 0 ? "Start" : "Stop");
-}
-function beep(){
-  try{
-    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-    [0, 0.25, 0.5].forEach(t => {
-      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-      o.frequency.value = 880; o.connect(g); g.connect(audioCtx.destination);
-      g.gain.setValueAtTime(0.18, audioCtx.currentTime + t);
-      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + t + 0.2);
-      o.start(audioCtx.currentTime + t); o.stop(audioCtx.currentTime + t + 0.22);
-    });
-  }catch{}
-  if (navigator.vibrate) navigator.vibrate([200, 100, 200, 100, 300]);
-}
-function stopTimer(){ clearInterval(timerId); timerId = null; drawTimer(); }
-function startTimer(seconds){
-  stopTimer();
-  if (seconds) { timerTotal = seconds; timerLeft = seconds; }
-  if (timerLeft <= 0) { drawTimer(); return; }
-  timeEl.classList.remove("finished");
-  timerId = setInterval(() => {
-    timerLeft -= 1;
-    if (timerLeft <= 0){
-      timerLeft = 0; stopTimer();
-      timeEl.classList.add("finished");
-      beep();
-    }
-    drawTimer();
-  }, 1000);
-  drawTimer();
-}
-document.querySelectorAll("[data-seconds]").forEach(btn =>
-  btn.addEventListener("click", () => startTimer(Number(btn.dataset.seconds))));
-toggleBtn.addEventListener("click", () => timerId ? stopTimer() : startTimer());
-drawTimer();
-
 /* ---------- Dane ---------- */
 fetch(`./data.json?t=${Date.now()}`, {cache: "no-store"})
   .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
@@ -498,6 +437,13 @@ fetch(`./data.json?t=${Date.now()}`, {cache: "no-store"})
       `<div class="error">Błąd wczytywania danych (${esc(err.message)}).<br>` +
       `Sprawdź, czy obok index.html leży aktualny plik data.json wygenerowany przez progression_coach.py.</div>`;
   });
+
+/* ---------- Offline (service worker) ---------- */
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
 </script>
 </body>
 </html>
