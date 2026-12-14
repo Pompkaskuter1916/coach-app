@@ -296,7 +296,7 @@ function render(){
   renderPlans();
   const plan = DATA.plans[currentPlan];
   $("#meta").innerHTML =
-    `Ostatnia aktualizacja z Muse: <b>${esc(DATA.updated_at)}</b> · Faza: <b>${esc(DATA.phase)}</b>`;
+    `Ostatnia aktualizacja z Muse: <b>${esc(DATA.updated_at)}</b> · ${esc(DATA.phase || "Reguła 3 × równo · RPE ≤ 8,5")}`;
   $("#heroPlan").textContent = currentPlan;
   if (!plan){
     $("#heroSub").textContent = "";
@@ -305,6 +305,11 @@ function render(){
     return;
   }
   $("#heroSub").textContent = `Baza z ostatniej sesji ${plan.title}: ${plan.base_date}`;
+  plan.exercises.forEach(ex => {
+    if (!ex.target) ex.target = Array.from({length: ex.sets || 3}, () => ({w: ex.weight, r: ex.reps}));
+    if (!ex.badge) ex.badge = `${ex.sets || 3} × ${ex.reps} × ${fmtW(ex.weight)} kg`;
+    if (!ex.note) ex.note = `Rozgrzewka: ${ex.warmup} · Cel roboczy: ${ex.sets || 3} × ${ex.reps} × ${fmtW(ex.weight)} kg (docelowe RPE ≤ ${fmtW(ex.target_rpe_max || 8.5)})`;
+  });
   const state = loadState();
 
   $("#app").innerHTML = plan.exercises.map((ex, ei) => `

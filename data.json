@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-14 16:22",
-  "phase": "INTENSYFIKACJA / MASA (Grudzień)",
+  "updated_at": "2026-12-14 16:42",
+  "rule": "3x_rowno_rpe_8.5",
   "today_default": "Push A",
   "plans": {
     "Push A": {
@@ -9,46 +9,29 @@
       "exercises": [
         {
           "name": "Wyciskanie leżąc (sztanga)",
-          "badge": "TOP SET HOLD",
-          "note": "Utrzymaj Top Set (cel: RPE ≤ 8.0), +1 powt. w 1. back-off",
+          "warmup": "20 kg × 12 → 55 kg × 6 → 77.5 kg × 3-4 → 97.5 kg × 1-2",
+          "sets": 3,
+          "reps": 3,
+          "weight": 110.0,
+          "target_rpe_max": 8.5,
           "step": 2.5,
-          "range": "1-3 / 6-8",
+          "range": "6-8",
           "last": [
             {
               "w": 110.0,
               "r": 2,
               "rpe": 0.0
-            },
-            {
-              "w": 100.0,
-              "r": 4,
-              "rpe": 0.0
-            },
-            {
-              "w": 100.0,
-              "r": 5,
-              "rpe": 0.0
             }
           ],
-          "target": [
-            {
-              "w": 110.0,
-              "r": 2
-            },
-            {
-              "w": 100.0,
-              "r": 5
-            },
-            {
-              "w": 100.0,
-              "r": 5
-            }
-          ]
+          "formatted": "- Wyciskanie leżąc (sztanga)\n  - Rozgrzewka: 20 kg × 12 → 55 kg × 6 → 77.5 kg × 3-4 → 97.5 kg × 1-2\n  - Cel roboczy: 3 × 3 × 110 kg (docelowe RPE ≤ 8.5)"
         },
         {
           "name": "Wyciskanie na ławce skośnej (sztanga)",
-          "badge": "DODAĆ POWT.",
-          "note": "RPE 8.0-8.5: +1 powt. w 2 pierwszych seriach",
+          "warmup": "20 kg × 12 → 35 kg × 6 → 50 kg × 3-4 → 62.5 kg × 1-2",
+          "sets": 3,
+          "reps": 7,
+          "weight": 70.0,
+          "target_rpe_max": 8.5,
           "step": 2.5,
           "range": "8-10",
           "last": [
@@ -68,27 +51,17 @@
               "rpe": 0.0
             }
           ],
-          "target": [
-            {
-              "w": 70.0,
-              "r": 7
-            },
-            {
-              "w": 70.0,
-              "r": 7
-            },
-            {
-              "w": 70.0,
-              "r": 6
-            }
-          ]
+          "formatted": "- Wyciskanie na ławce skośnej (sztanga)\n  - Rozgrzewka: 20 kg × 12 → 35 kg × 6 → 50 kg × 3-4 → 62.5 kg × 1-2\n  - Cel roboczy: 3 × 7 × 70 kg (docelowe RPE ≤ 8.5)"
         },
         {
           "name": "Rozpiętki (maszyna)",
-          "badge": "DODAĆ POWT.",
-          "note": "RPE 8.0-8.5: +1 powt. w 2 pierwszych seriach",
+          "warmup": "30 kg × 8-10",
+          "sets": 3,
+          "reps": 10,
+          "weight": 55.0,
+          "target_rpe_max": 8.5,
           "step": 5.0,
-          "range": "10-15",
+          "range": "12-15",
           "last": [
             {
               "w": 55.0,
@@ -101,21 +74,15 @@
               "rpe": 0.0
             }
           ],
-          "target": [
-            {
-              "w": 55.0,
-              "r": 11
-            },
-            {
-              "w": 55.0,
-              "r": 13
-            }
-          ]
+          "formatted": "- Rozpiętki (maszyna)\n  - Rozgrzewka: 30 kg × 8-10\n  - Cel roboczy: 3 × 10 × 55 kg (docelowe RPE ≤ 8.5)"
         },
         {
           "name": "Wznosy bokiem (wyciąg)",
-          "badge": "DODAĆ POWT.",
-          "note": "RPE 8.0-8.5: +1 powt. w 2 pierwszych seriach",
+          "warmup": "10 kg × 8-10",
+          "sets": 3,
+          "reps": 10,
+          "weight": 18.0,
+          "target_rpe_max": 8.5,
           "step": 2.5,
           "range": "12-15",
           "last": [
@@ -130,21 +97,15 @@
               "rpe": 0.0
             }
           ],
-          "target": [
-            {
-              "w": 18.0,
-              "r": 11
-            },
-            {
-              "w": 18.0,
-              "r": 13
-            }
-          ]
+          "formatted": "- Wznosy bokiem (wyciąg)\n  - Rozgrzewka: 10 kg × 8-10\n  - Cel roboczy: 3 × 10 × 18 kg (docelowe RPE ≤ 8.5)"
         },
         {
           "name": "Prostowanie ramion na wyciągu (Pressdown)",
-          "badge": "DODAĆ POWT.",
-          "note": "RPE 8.0-8.5: +1 powt. w 2 pierwszych seriach",
+          "warmup": "35 kg × 8-10",
+          "sets": 3,
+          "reps": 11,
+          "weight": 64.0,
+          "target_rpe_max": 8.5,
           "step": 2.5,
           "range": "10-15",
           "last": [
@@ -159,24 +120,8 @@
               "rpe": 0.0
             }
           ],
-          "target": [
-            {
-              "w": 64.0,
-              "r": 11
-            },
-            {
-              "w": 64.0,
-              "r": 11
-            }
-          ]
+          "formatted": "- Prostowanie ramion na wyciągu (Pressdown)\n  - Rozgrzewka: 35 kg × 8-10\n  - Cel roboczy: 3 × 11 × 64 kg (docelowe RPE ≤ 8.5)"
         }
-      ],
-      "short_lines": [
-        "- Wyciskanie leżąc (sztanga): 110 kg × 2 (Top Set) | 100 kg × 5, 5",
-        "- Wyciskanie na ławce skośnej (sztanga): 70 kg × 7, 7, 6 (RPE 8.0-8.5: +1 powt. w 2 pierwszych seriach)",
-        "- Rozpiętki (maszyna): 55 kg × 11, 13 (RPE 8.0-8.5: +1 powt. w 2 pierwszych seriach)",
-        "- Wznosy bokiem (wyciąg): 18 kg × 11, 13 (RPE 8.0-8.5: +1 powt. w 2 pierwszych seriach)",
-        "- Prostowanie ramion na wyciągu (Pressdown): 64 kg × 11, 11 (RPE 8.0-8.5: +1 powt. w 2 pierwszych seriach)"
       ]
     },
     "Pull A": {
@@ -185,8 +130,11 @@
       "exercises": [
         {
           "name": "Ściąganie drążka wyciągu górnego",
-          "badge": "DODAĆ POWT.",
-          "note": "RPE 8.0-8.5: +1 powt. w 2 pierwszych seriach",
+          "warmup": "50 kg × 8-10 → 70 kg × 4-5 → 85 kg × 2",
+          "sets": 3,
+          "reps": 5,
+          "weight": 100.0,
+          "target_rpe_max": 8.5,
           "step": 2.5,
           "range": "8-10",
           "last": [
@@ -201,21 +149,15 @@
               "rpe": 0.0
             }
           ],
-          "target": [
-            {
-              "w": 100.0,
-              "r": 7
-            },
-            {
-              "w": 100.0,
-              "r": 6
-            }
-          ]
+          "formatted": "- Ściąganie drążka wyciągu górnego\n  - Rozgrzewka: 50 kg × 8-10 → 70 kg × 4-5 → 85 kg × 2\n  - Cel roboczy: 3 × 5 × 100 kg (docelowe RPE ≤ 8.5)"
         },
         {
           "name": "Chest Supported Incline Row (hantle)",
-          "badge": "DODAĆ POWT.",
-          "note": "RPE 8.0-8.5: +1 powt. w 2 pierwszych seriach",
+          "warmup": "32 kg × 8-10 → 44 kg × 4-5 → 54 kg × 2",
+          "sets": 3,
+          "reps": 9,
+          "weight": 64.0,
+          "target_rpe_max": 8.5,
           "step": 2.0,
           "range": "8-10",
           "last": [
@@ -230,23 +172,17 @@
               "rpe": 0.0
             }
           ],
-          "target": [
-            {
-              "w": 64.0,
-              "r": 9
-            },
-            {
-              "w": 64.0,
-              "r": 9
-            }
-          ]
+          "formatted": "- Chest Supported Incline Row (hantle)\n  - Rozgrzewka: 32 kg × 8-10 → 44 kg × 4-5 → 54 kg × 2\n  - Cel roboczy: 3 × 9 × 64 kg (docelowe RPE ≤ 8.5)"
         },
         {
           "name": "Face Pull (wyciąg)",
-          "badge": "DODAĆ POWT.",
-          "note": "RPE 8.0-8.5: +1 powt. w 2 pierwszych seriach",
+          "warmup": "25 kg × 8-10",
+          "sets": 3,
+          "reps": 13,
+          "weight": 45.0,
+          "target_rpe_max": 8.5,
           "step": 2.5,
-          "range": "10-15",
+          "range": "12-15",
           "last": [
             {
               "w": 45.0,
@@ -259,23 +195,17 @@
               "rpe": 0.0
             }
           ],
-          "target": [
-            {
-              "w": 45.0,
-              "r": 13
-            },
-            {
-              "w": 45.0,
-              "r": 13
-            }
-          ]
+          "formatted": "- Face Pull (wyciąg)\n  - Rozgrzewka: 25 kg × 8-10\n  - Cel roboczy: 3 × 13 × 45 kg (docelowe RPE ≤ 8.5)"
         },
         {
           "name": "Preacher Curl (hantle)",
-          "badge": "DODAĆ POWT.",
-          "note": "RPE 8.0-8.5: +1 powt. w 2 pierwszych seriach",
+          "warmup": "8 kg × 8-10",
+          "sets": 3,
+          "reps": 9,
+          "weight": 14.0,
+          "target_rpe_max": 8.5,
           "step": 2.0,
-          "range": "10-15",
+          "range": "12-15",
           "last": [
             {
               "w": 14.0,
@@ -288,21 +218,15 @@
               "rpe": 0.0
             }
           ],
-          "target": [
-            {
-              "w": 14.0,
-              "r": 9
-            },
-            {
-              "w": 14.0,
-              "r": 9
-            }
-          ]
+          "formatted": "- Preacher Curl (hantle)\n  - Rozgrzewka: 8 kg × 8-10\n  - Cel roboczy: 3 × 9 × 14 kg (docelowe RPE ≤ 8.5)"
         },
         {
           "name": "Wrist Roller",
-          "badge": "DODAĆ POWT.",
-          "note": "RPE 8.0-8.5: +1 powt. w 2 pierwszych seriach",
+          "warmup": "2.5 kg × 8-10 → 2.5 kg × 4-5 → 5 kg × 2",
+          "sets": 3,
+          "reps": 3,
+          "weight": 5.0,
+          "target_rpe_max": 8.5,
           "step": 2.5,
           "range": "6-8",
           "last": [
@@ -317,24 +241,8 @@
               "rpe": 0.0
             }
           ],
-          "target": [
-            {
-              "w": 5.0,
-              "r": 3
-            },
-            {
-              "w": 5.0,
-              "r": 3
-            }
-          ]
+          "formatted": "- Wrist Roller\n  - Rozgrzewka: 2.5 kg × 8-10 → 2.5 kg × 4-5 → 5 kg × 2\n  - Cel roboczy: 3 × 3 × 5 kg (docelowe RPE ≤ 8.5)"
         }
-      ],
-      "short_lines": [
-        "- Ściąganie drążka wyciągu górnego: 100 kg × 7, 6 (RPE 8.0-8.5: +1 powt. w 2 pierwszych seriach)",
-        "- Chest Supported Incline Row (hantle): 64 kg × 9, 9 (RPE 8.0-8.5: +1 powt. w 2 pierwszych seriach)",
-        "- Face Pull (wyciąg): 45 kg × 13, 13 (RPE 8.0-8.5: +1 powt. w 2 pierwszych seriach)",
-        "- Preacher Curl (hantle): 14 kg × 9, 9 (RPE 8.0-8.5: +1 powt. w 2 pierwszych seriach)",
-        "- Wrist Roller: 5 kg × 3, 3 (RPE 8.0-8.5: +1 powt. w 2 pierwszych seriach)"
       ]
     },
     "Push B": {
@@ -343,57 +251,31 @@
       "exercises": [
         {
           "name": "Wyciskanie leżąc (sztanga)",
-          "badge": "TOP SET HOLD",
-          "note": "Utrzymaj Top Set (cel: RPE ≤ 8.0), +1 powt. w 1. back-off",
+          "warmup": "20 kg × 12 → 60 kg × 6 → 85 kg × 3-4 → 105 kg × 1-2",
+          "sets": 3,
+          "reps": 2,
+          "weight": 120.0,
+          "target_rpe_max": 8.5,
           "step": 2.5,
-          "range": "1-3 / 6-8",
+          "range": "6-8",
           "last": [
-            {
-              "w": 100.0,
-              "r": 4,
-              "rpe": 0.0
-            },
-            {
-              "w": 100.0,
-              "r": 5,
-              "rpe": 0.0
-            },
-            {
-              "w": 110.0,
-              "r": 3,
-              "rpe": 0.0
-            },
             {
               "w": 120.0,
               "r": 1,
               "rpe": 0.0
             }
           ],
-          "target": [
-            {
-              "w": 120.0,
-              "r": 1
-            },
-            {
-              "w": 100.0,
-              "r": 5
-            },
-            {
-              "w": 100.0,
-              "r": 5
-            },
-            {
-              "w": 110.0,
-              "r": 3
-            }
-          ]
+          "formatted": "- Wyciskanie leżąc (sztanga)\n  - Rozgrzewka: 20 kg × 12 → 60 kg × 6 → 85 kg × 3-4 → 105 kg × 1-2\n  - Cel roboczy: 3 × 2 × 120 kg (docelowe RPE ≤ 8.5)"
         },
         {
           "name": "Chest Press (maszyna)",
-          "badge": "DODAĆ POWT.",
-          "note": "RPE 8.0-8.5: +1 powt. w 2 pierwszych seriach",
-          "step": 5.0,
-          "range": "8-12",
+          "warmup": "65 kg × 8-10 → 90 kg × 4-5 → 110 kg × 2",
+          "sets": 3,
+          "reps": 9,
+          "weight": 130.0,
+          "target_rpe_max": 8.5,
+          "step": 2.5,
+          "range": "8-10",
           "last": [
             {
               "w": 130.0,
@@ -401,17 +283,15 @@
               "rpe": 0.0
             }
           ],
-          "target": [
-            {
-              "w": 130.0,
-              "r": 9
-            }
-          ]
+          "formatted": "- Chest Press (maszyna)\n  - Rozgrzewka: 65 kg × 8-10 → 90 kg × 4-5 → 110 kg × 2\n  - Cel roboczy: 3 × 9 × 130 kg (docelowe RPE ≤ 8.5)"
         },
         {
           "name": "Wznosy bokiem (wyciąg)",
-          "badge": "DODAĆ POWT.",
-          "note": "RPE 8.0-8.5: +1 powt. w 2 pierwszych seriach",
+          "warmup": "10 kg × 8-10",
+          "sets": 3,
+          "reps": 10,
+          "weight": 18.0,
+          "target_rpe_max": 8.5,
           "step": 2.5,
           "range": "12-15",
           "last": [
@@ -431,25 +311,15 @@
               "rpe": 0.0
             }
           ],
-          "target": [
-            {
-              "w": 18.0,
-              "r": 11
-            },
-            {
-              "w": 18.0,
-              "r": 13
-            },
-            {
-              "w": 18.0,
-              "r": 10
-            }
-          ]
+          "formatted": "- Wznosy bokiem (wyciąg)\n  - Rozgrzewka: 10 kg × 8-10\n  - Cel roboczy: 3 × 10 × 18 kg (docelowe RPE ≤ 8.5)"
         },
         {
           "name": "Prostowanie ramienia na wyciągu (jednorącz)",
-          "badge": "DODAĆ POWT.",
-          "note": "RPE 8.0-8.5: +1 powt. w 2 pierwszych seriach",
+          "warmup": "10 kg × 8-10",
+          "sets": 3,
+          "reps": 11,
+          "weight": 18.0,
+          "target_rpe_max": 8.5,
           "step": 2.5,
           "range": "10-15",
           "last": [
@@ -464,23 +334,17 @@
               "rpe": 0.0
             }
           ],
-          "target": [
-            {
-              "w": 18.0,
-              "r": 11
-            },
-            {
-              "w": 18.0,
-              "r": 11
-            }
-          ]
+          "formatted": "- Prostowanie ramienia na wyciągu (jednorącz)\n  - Rozgrzewka: 10 kg × 8-10\n  - Cel roboczy: 3 × 11 × 18 kg (docelowe RPE ≤ 8.5)"
         },
         {
           "name": "Triceps Pushdown",
-          "badge": "DODAĆ POWT.",
-          "note": "RPE 8.0-8.5: +1 powt. w 2 pierwszych seriach",
+          "warmup": "35 kg × 8-10",
+          "sets": 3,
+          "reps": 11,
+          "weight": 64.0,
+          "target_rpe_max": 8.5,
           "step": 2.5,
-          "range": "10-15",
+          "range": "12-15",
           "last": [
             {
               "w": 64.0,
@@ -488,20 +352,8 @@
               "rpe": 0.0
             }
           ],
-          "target": [
-            {
-              "w": 64.0,
-              "r": 11
-            }
-          ]
+          "formatted": "- Triceps Pushdown\n  - Rozgrzewka: 35 kg × 8-10\n  - Cel roboczy: 3 × 11 × 64 kg (docelowe RPE ≤ 8.5)"
         }
-      ],
-      "short_lines": [
-        "- Wyciskanie leżąc (sztanga): 120 kg × 1 (Top Set) | 100 kg × 5, 5, 3",
-        "- Chest Press (maszyna): 130 kg × 9 (RPE 8.0-8.5: +1 powt. w 2 pierwszych seriach)",
-        "- Wznosy bokiem (wyciąg): 18 kg × 11, 13, 10 (RPE 8.0-8.5: +1 powt. w 2 pierwszych seriach)",
-        "- Prostowanie ramienia na wyciągu (jednorącz): 18 kg × 11, 11 (RPE 8.0-8.5: +1 powt. w 2 pierwszych seriach)",
-        "- Triceps Pushdown: 64 kg × 11 (RPE 8.0-8.5: +1 powt. w 2 pierwszych seriach)"
       ]
     },
     "Pull B": {
@@ -510,10 +362,13 @@
       "exercises": [
         {
           "name": "Vertical Traction (maszyna)",
-          "badge": "DODAĆ POWT.",
-          "note": "RPE 8.0-8.5: +1 powt. w 2 pierwszych seriach",
-          "step": 5.0,
-          "range": "8-12",
+          "warmup": "50 kg × 8-10 → 72.5 kg × 4-5 → 87.5 kg × 2",
+          "sets": 3,
+          "reps": 6,
+          "weight": 102.5,
+          "target_rpe_max": 8.5,
+          "step": 2.5,
+          "range": "6-8",
           "last": [
             {
               "w": 100.0,
@@ -521,17 +376,15 @@
               "rpe": 0.0
             }
           ],
-          "target": [
-            {
-              "w": 100.0,
-              "r": 9
-            }
-          ]
+          "formatted": "- Vertical Traction (maszyna)\n  - Rozgrzewka: 50 kg × 8-10 → 72.5 kg × 4-5 → 87.5 kg × 2\n  - Cel roboczy: 3 × 6 × 102.5 kg (docelowe RPE ≤ 8.5)"
         },
         {
           "name": "Iso-Lateral Row (maszyna)",
-          "badge": "DODAĆ POWT.",
-          "note": "RPE 8.0-8.5: +1 powt. w 2 pierwszych seriach",
+          "warmup": "65 kg × 8-10",
+          "sets": 3,
+          "reps": 9,
+          "weight": 120.0,
+          "target_rpe_max": 8.5,
           "step": 2.5,
           "range": "12-15",
           "last": [
@@ -546,23 +399,17 @@
               "rpe": 0.0
             }
           ],
-          "target": [
-            {
-              "w": 120.0,
-              "r": 9
-            },
-            {
-              "w": 120.0,
-              "r": 9
-            }
-          ]
+          "formatted": "- Iso-Lateral Row (maszyna)\n  - Rozgrzewka: 65 kg × 8-10\n  - Cel roboczy: 3 × 9 × 120 kg (docelowe RPE ≤ 8.5)"
         },
         {
           "name": "Rear Delt Reverse Fly (maszyna)",
-          "badge": "DODAĆ POWT.",
-          "note": "RPE 8.0-8.5: +1 powt. w 2 pierwszych seriach",
+          "warmup": "25 kg × 8-10",
+          "sets": 3,
+          "reps": 11,
+          "weight": 45.0,
+          "target_rpe_max": 8.5,
           "step": 5.0,
-          "range": "10-15",
+          "range": "12-15",
           "last": [
             {
               "w": 45.0,
@@ -570,17 +417,15 @@
               "rpe": 0.0
             }
           ],
-          "target": [
-            {
-              "w": 45.0,
-              "r": 11
-            }
-          ]
+          "formatted": "- Rear Delt Reverse Fly (maszyna)\n  - Rozgrzewka: 25 kg × 8-10\n  - Cel roboczy: 3 × 11 × 45 kg (docelowe RPE ≤ 8.5)"
         },
         {
           "name": "Modlitewnik (sztanga)",
-          "badge": "DODAĆ POWT.",
-          "note": "RPE 8.0-8.5: +1 powt. w 2 pierwszych seriach",
+          "warmup": "17.5 kg × 8-10",
+          "sets": 3,
+          "reps": 8,
+          "weight": 30.0,
+          "target_rpe_max": 8.5,
           "step": 2.5,
           "range": "10-15",
           "last": [
@@ -600,27 +445,17 @@
               "rpe": 0.0
             }
           ],
-          "target": [
-            {
-              "w": 30.0,
-              "r": 9
-            },
-            {
-              "w": 30.0,
-              "r": 10
-            },
-            {
-              "w": 30.0,
-              "r": 9
-            }
-          ]
+          "formatted": "- Modlitewnik (sztanga)\n  - Rozgrzewka: 17.5 kg × 8-10\n  - Cel roboczy: 3 × 8 × 30 kg (docelowe RPE ≤ 8.5)"
         },
         {
           "name": "Seated Incline Hammer Curl (hantle)",
-          "badge": "DODAĆ POWT.",
-          "note": "RPE 8.0-8.5: +1 powt. w 2 pierwszych seriach",
+          "warmup": "6 kg × 8-10",
+          "sets": 3,
+          "reps": 8,
+          "weight": 12.0,
+          "target_rpe_max": 8.5,
           "step": 2.0,
-          "range": "10-15",
+          "range": "12-15",
           "last": [
             {
               "w": 12.0,
@@ -638,25 +473,15 @@
               "rpe": 0.0
             }
           ],
-          "target": [
-            {
-              "w": 12.0,
-              "r": 9
-            },
-            {
-              "w": 12.0,
-              "r": 11
-            },
-            {
-              "w": 12.0,
-              "r": 10
-            }
-          ]
+          "formatted": "- Seated Incline Hammer Curl (hantle)\n  - Rozgrzewka: 6 kg × 8-10\n  - Cel roboczy: 3 × 8 × 12 kg (docelowe RPE ≤ 8.5)"
         },
         {
           "name": "Wrist Roller",
-          "badge": "STAGNACJA -10%",
-          "note": "3x bez zmian: reset lokalny na 2.5kg×6",
+          "warmup": "2.5 kg × 8-10 → 2.5 kg × 4-5 → 5 kg × 2",
+          "sets": 3,
+          "reps": 3,
+          "weight": 5.0,
+          "target_rpe_max": 8.5,
           "step": 2.5,
           "range": "6-8",
           "last": [
@@ -671,25 +496,8 @@
               "rpe": 0.0
             }
           ],
-          "target": [
-            {
-              "w": 2.5,
-              "r": 6
-            },
-            {
-              "w": 2.5,
-              "r": 6
-            }
-          ]
+          "formatted": "- Wrist Roller\n  - Rozgrzewka: 2.5 kg × 8-10 → 2.5 kg × 4-5 → 5 kg × 2\n  - Cel roboczy: 3 × 3 × 5 kg (docelowe RPE ≤ 8.5)"
         }
-      ],
-      "short_lines": [
-        "- Vertical Traction (maszyna): 100 kg × 9 (RPE 8.0-8.5: +1 powt. w 2 pierwszych seriach)",
-        "- Iso-Lateral Row (maszyna): 120 kg × 9, 9 (RPE 8.0-8.5: +1 powt. w 2 pierwszych seriach)",
-        "- Rear Delt Reverse Fly (maszyna): 45 kg × 11 (RPE 8.0-8.5: +1 powt. w 2 pierwszych seriach)",
-        "- Modlitewnik (sztanga): 30 kg × 9, 10, 9 (RPE 8.0-8.5: +1 powt. w 2 pierwszych seriach)",
-        "- Seated Incline Hammer Curl (hantle): 12 kg × 9, 11, 10 (RPE 8.0-8.5: +1 powt. w 2 pierwszych seriach)",
-        "- Wrist Roller: 2.5 kg × 6, 6 (3x bez zmian: reset lokalny na 2.5kg×6)"
       ]
     }
   }
