@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Progresja</title>
+<meta name="description" content="Cele treningowe Push/Pull z Hevy — progresja, RPE i stoper przerwy.">
+<meta name="theme-color" content="#09090b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Progresja">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+  :root{
+    --bg:#09090b; --card:#131316; --card2:#1b1b1f; --line:#27272a;
+    --text:#fafafa; --muted:#a1a1aa; --accent:#22c55e; --accent-dark:#052e16;
+    --warn:#f59e0b; --danger:#ef4444; --radius:20px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{color-scheme:dark}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif;
+    padding:calc(env(safe-area-inset-top) + 14px) 14px calc(env(safe-area-inset-bottom) + 132px);
+    max-width:640px;margin-inline:auto;
+  }
+  header h1{font-size:30px;margin:2px 0 2px;letter-spacing:-.02em}
+  header h1 .dot{color:var(--accent)}
+  .meta{color:var(--muted);font-size:13px;line-height:1.45}
+  .meta b{color:var(--text);font-weight:600}
+  .plans{
+    position:sticky;top:calc(env(safe-area-inset-top) + 8px);z-index:20;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:6px;
+    background:rgba(19,19,22,.92);backdrop-filter:blur(10px);
+    border:1px solid var(--line);border-radius:16px;padding:6px;margin:16px 0 14px;
+  }
+  .plans button{
+    appearance:none;border:0;border-radius:11px;padding:14px 2px;cursor:pointer;
+    background:transparent;color:var(--muted);font-size:15px;font-weight:700;min-height:52px;
+  }
+  .plans button.active{background:var(--accent);color:#04150a}
+  .base{color:var(--muted);font-size:13px;margin:0 2px 12px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px;margin:0 0 14px;
+  }
+  .card.done{border-color:rgba(34,197,94,.55)}
+  .ex-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+  .ex-name{font-size:19px;font-weight:750;line-height:1.25}
+  .badge{
+    flex:0 0 auto;font-size:11px;font-weight:800;letter-spacing:.04em;
+    color:var(--accent);background:var(--accent-dark);
+    border:1px solid rgba(34,197,94,.45);border-radius:999px;padding:5px 9px;white-space:nowrap;
+  }
+  .badge.warn{color:#fbbf24;background:#2a1d03;border-color:rgba(245,158,11,.5)}
+  .badge.danger{color:#fca5a5;background:#2b0a0a;border-color:rgba(239,68,68,.5)}
+  .note{color:var(--muted);font-size:14px;line-height:1.45;margin:8px 0 0}
+  .compare{
+    display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 4px;
+  }
+  .compare div{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+  .compare span{display:block;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+  .compare strong{font-size:15px;line-height:1.35}
+  .compare .target strong{color:var(--accent)}
+  .range{color:var(--muted);font-size:12px;margin-top:8px}
+  .sets{margin-top:12px;display:grid;gap:8px}
+  .set{
+    display:grid;grid-template-columns:52px 1fr 1fr 1fr;gap:8px;align-items:stretch;
+  }
+  .check{
+    appearance:none;border:1px solid var(--line);background:var(--card2);color:transparent;
+    border-radius:14px;font-size:24px;font-weight:900;cursor:pointer;min-height:64px;
+  }
+  .set.checked .check{background:var(--accent);border-color:var(--accent);color:#04150a}
+  .set.checked .field{opacity:.55}
+  .field{
+    background:var(--card2);border:1px solid var(--line);border-radius:14px;
+    padding:7px 10px 8px;display:flex;flex-direction:column;justify-content:center;
+  }
+  .field label{color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+  .field input{
+    width:100%;background:transparent;border:0;outline:0;color:var(--text);
+    font-size:20px;font-weight:750;padding:1px 0 0;font-variant-numeric:tabular-nums;
+  }
+  .field input:focus{color:var(--accent)}
+  .correction{
+    display:none;margin-top:12px;border:1px solid rgba(245,158,11,.55);
+    background:#241a04;color:#fde68a;border-radius:14px;padding:12px 14px;
+    font-size:14px;line-height:1.5;font-weight:600;
+  }
+  .correction.show{display:block}
+  .error{
+    border:1px solid rgba(239,68,68,.55);background:#2b0a0a;color:#fecaca;
+    border-radius:var(--radius);padding:16px;line-height:1.5;
+  }
+  .timer{
+    position:fixed;left:0;right:0;bottom:0;z-index:30;
+    padding:10px 14px calc(env(safe-area-inset-bottom) + 10px);
+    background:rgba(9,9,11,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);
+  }
+  .timer-inner{max-width:612px;margin:0 auto}
+  .timer-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .timer-label{color:var(--muted);font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+  .timer-time{font-size:34px;font-weight:850;font-variant-numeric:tabular-nums;line-height:1}
+  .timer-time.finished{color:var(--accent)}
+  .timer-bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 10px}
+  .timer-fill{height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .25s linear}
+  .timer-btns{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px}
+  .timer-btns button{
+    appearance:none;border:1px solid var(--line);background:var(--card2);color:var(--text);
+    border-radius:14px;padding:13px 2px;font-size:16px;font-weight:800;cursor:pointer;min-height:52px;
+  }
+  .timer-btns button:active,.plans button:active{transform:scale(.98)}
+  .timer-btns button.primary{background:var(--accent);border-color:var(--accent);color:#04150a}
+  @media (max-width:380px){
+    .set{grid-template-columns:46px 1fr 1fr 1fr;gap:6px}
+    .field{padding-inline:8px}.field input{font-size:18px}
+    .ex-name{font-size:17px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Progresja<span class="dot">.</span></h1>
+  <div class="meta" id="meta">Wczytuję dane z Muse…</div>
+</header>
+
+<nav class="plans" id="plans" aria-label="Wybór planu treningowego"></nav>
+<p class="base" id="base"></p>
+<main id="app"><p class="meta">Ładowanie celów na dziś…</p></main>
+
+<section class="timer" aria-label="Stoper przerwy">
+  <div class="timer-inner">
+    <div class="timer-top">
+      <div class="timer-label">Przerwa</div>
+      <div class="timer-time" id="timerTime">0:00</div>
+    </div>
+    <div class="timer-bar"><div class="timer-fill" id="timerFill"></div></div>
+    <div class="timer-btns">
+      <button type="button" data-seconds="90">90s</button>
+      <button type="button" data-seconds="120">2m</button>
+      <button type="button" data-seconds="180">3m</button>
+      <button type="button" id="timerToggle" class="primary">Stop</button>
+    </div>
+  </div>
+</section>
+
+<script>
+"use strict";
+const PLAN_ORDER = ["Push A", "Pull A", "Push B", "Pull B"];
+let DATA = null;
+let currentPlan = null;
+
+const $ = (s, el=document) => el.querySelector(s);
+const fmtW = w => Number.isInteger(w) ? String(w) : String(w).replace(".", ",");
+const fmtSets = sets => sets.map(s => `${fmtW(s.w)}×${s.r}`).join(" · ");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function badgeClass(badge){
+  const b = (badge || "").toUpperCase();
+  if (b.includes("STOP") || b.includes("COFNI") || b.includes("BACKOFF")) return "badge danger";
+  if (b.includes("STAGNACJA") || b.includes("ZAMRO") || b.includes("UTRZYMANIE") || b.includes("HOLD")) return "badge warn";
+  return "badge";
+}
+
+function storageKey(){
+  return `progresja:${DATA.updated_at}:${currentPlan}`;
+}
+function loadState(){
+  try { return JSON.parse(localStorage.getItem(storageKey()) || "{}"); }
+  catch { return {}; }
+}
+function saveState(state){
+  try { localStorage.setItem(storageKey(), JSON.stringify(state)); } catch {}
+}
+
+function renderPlans(){
+  $("#plans").innerHTML = PLAN_ORDER.map(name =>
+    `<button type="button" data-plan="${esc(name)}" class="${name === currentPlan ? "active" : ""}">${esc(name)}</button>`
+  ).join("");
+  document.querySelectorAll("[data-plan]").forEach(btn => {
+    btn.addEventListener("click", () => { currentPlan = btn.dataset.plan; render(); window.scrollTo({top:0, behavior:"smooth"}); });
+  });
+}
+
+function render(){
+  renderPlans();
+  const plan = DATA.plans[currentPlan];
+  $("#meta").innerHTML =
+    `Ostatnia aktualizacja z Muse: <b>${esc(DATA.updated_at)}</b><br>` +
+    `Faza: <b>${esc(DATA.phase)}</b>`;
+  if (!plan){
+    $("#base").textContent = "";
+    $("#app").innerHTML = `<div class="error">Brak danych dla planu ${esc(currentPlan)} w data.json.</div>`;
+    return;
+  }
+  $("#base").textContent = `Baza z ostatniej sesji ${plan.title}: ${plan.base_date}`;
+  const state = loadState();
+
+  $("#app").innerHTML = plan.exercises.map((ex, ei) => `
+    <article class="card" data-exercise="${ei}">
+      <div class="ex-head">
+        <div class="ex-name">${ei + 1}. ${esc(ex.name)}</div>
+        <div class="${badgeClass(ex.badge)}">${esc(ex.badge)}</div>
+      </div>
+      <p class="note">${esc(ex.note)}</p>
+      <div class="compare">
+        <div><span>Poprzednio</span><strong>${esc(fmtSets(ex.last))}</strong></div>
+        <div class="target"><span>Cel na dziś</span><strong>${esc(fmtSets(ex.target))}</strong></div>
+      </div>
+      <div class="range">Widełki: ${esc(ex.range)} powt. · skok ciężaru: ${fmtW(ex.step)} kg</div>
+      <div class="sets">
+        ${ex.target.map((t, si) => {
+          const saved = state[`${ei}:${si}`] || {};
+          const w = saved.w ?? t.w, r = saved.r ?? t.r, rpe = saved.rpe ?? "";
+          return `
+          <div class="set ${saved.done ? "checked" : ""}" data-set="${si}">
+            <button type="button" class="check" aria-label="Odhacz serię ${si + 1}">✓</button>
+            <div class="field"><label>kg</label>
+              <input inputmode="decimal" type="number" step="${ex.step}" min="0" data-field="w" value="${w}">
+            </div>
+            <div class="field"><label>powt.</label>
+              <input inputmode="numeric" type="number" step="1" min="0" data-field="r" value="${r}">
+            </div>
+            <div class="field"><label>RPE</label>
+              <input inputmode="decimal" type="number" step="0.5" min="0" max="10" placeholder="—" data-field="rpe" value="${rpe}">
+            </div>
+          </div>`;
+        }).join("")}
+      </div>
+      <div class="correction" role="alert"></div>
+    </article>
+  `).join("");
+
+  document.querySelectorAll(".card").forEach(card => wireCard(card, plan));
+}
+
+function wireCard(card, plan){
+  const ei = Number(card.dataset.exercise);
+  const ex = plan.exercises[ei];
+
+  const persist = () => {
+    const state = loadState();
+    card.querySelectorAll(".set").forEach(row => {
+      const si = row.dataset.set;
+      const get = f => row.querySelector(`[data-field="${f}"]`).value;
+      state[`${ei}:${si}`] = {
+        done: row.classList.contains("checked"),
+        w: get("w") === "" ? null : Number(get("w")),
+        r: get("r") === "" ? null : Number(get("r")),
+        rpe: get("rpe") === "" ? null : Number(get("rpe"))
+      };
+    });
+    saveState(state);
+    card.classList.toggle("done",
+      [...card.querySelectorAll(".set")].every(r => r.classList.contains("checked")));
+  };
+
+  const applyCorrector = () => {
+    const rows = [...card.querySelectorAll(".set")];
+    const box = card.querySelector(".correction");
+    let warning = null;
+
+    rows.forEach((row, si) => {
+      const rpe = Number(row.querySelector('[data-field="rpe"]').value);
+      if (!(rpe >= 9.5)) return;
+      const pct = rpe >= 10 ? 0.075 : 0.05;
+      const currentW = Number(row.querySelector('[data-field="w"]').value) || ex.target[si].w;
+      const reduced = Math.max(0, Math.floor((currentW * (1 - pct)) / ex.step) * ex.step);
+      const remaining = rows.slice(si + 1).filter(r => !r.classList.contains("checked"));
+      remaining.forEach(r => {
+        r.querySelector('[data-field="w"]').value = Number(reduced.toFixed(2));
+      });
+      if (remaining.length){
+        warning = `⚠️ RPE ${fmtW(rpe)} w serii ${si + 1} — obniż ciężar o ${pct === 0.075 ? "7,5" : "5"}% ` +
+          `na pozostałe serie: ${fmtW(currentW)} kg → ${fmtW(Number(reduced.toFixed(2)))} kg ` +
+          `(zaokrąglone do skoku ${fmtW(ex.step)} kg). Wartości poniżej zostały już przeliczone.`;
+      } else {
+        warning = `⚠️ RPE ${fmtW(rpe)} w serii ${si + 1} — to była ostatnia seria. ` +
+          `Na następny trening rozważ ${fmtW(Number(reduced.toFixed(2)))} kg zamiast ${fmtW(currentW)} kg.`;
+      }
+    });
+
+    if (warning){ box.textContent = warning; box.classList.add("show"); }
+    else { box.textContent = ""; box.classList.remove("show"); }
+  };
+
+  card.querySelectorAll(".set").forEach(row => {
+    row.querySelector(".check").addEventListener("click", () => {
+      row.classList.toggle("checked");
+      if (row.classList.contains("checked") && navigator.vibrate) navigator.vibrate(30);
+      persist(); applyCorrector(); persist();
+    });
+    row.querySelectorAll("input").forEach(input => {
+      input.addEventListener("input", () => { applyCorrector(); persist(); });
+      input.addEventListener("focus", () => input.select());
+    });
+  });
+
+  applyCorrector();
+  persist();
+}
+
+/* ---------- Stoper przerwy ---------- */
+let timerTotal = 0, timerLeft = 0, timerId = null, audioCtx = null;
+const timeEl = $("#timerTime"), fillEl = $("#timerFill"), toggleBtn = $("#timerToggle");
+
+function drawTimer(){
+  const m = Math.floor(timerLeft / 60), s = timerLeft % 60;
+  timeEl.textContent = `${m}:${String(s).padStart(2, "0")}`;
+  fillEl.style.width = timerTotal ? `${100 * (1 - timerLeft / timerTotal)}%` : "0";
+  toggleBtn.textContent = timerId ? "Stop" : (timerLeft > 0 ? "Start" : "Stop");
+}
+function beep(){
+  try{
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    [0, 0.25, 0.5].forEach(t => {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.frequency.value = 880; o.connect(g); g.connect(audioCtx.destination);
+      g.gain.setValueAtTime(0.18, audioCtx.currentTime + t);
+      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + t + 0.2);
+      o.start(audioCtx.currentTime + t); o.stop(audioCtx.currentTime + t + 0.22);
+    });
+  }catch{}
+  if (navigator.vibrate) navigator.vibrate([200, 100, 200, 100, 300]);
+}
+function stopTimer(){ clearInterval(timerId); timerId = null; drawTimer(); }
+function startTimer(seconds){
+  stopTimer();
+  if (seconds) { timerTotal = seconds; timerLeft = seconds; }
+  if (timerLeft <= 0) { drawTimer(); return; }
+  timeEl.classList.remove("finished");
+  timerId = setInterval(() => {
+    timerLeft -= 1;
+    if (timerLeft <= 0){
+      timerLeft = 0; stopTimer();
+      timeEl.classList.add("finished");
+      beep();
+    }
+    drawTimer();
+  }, 1000);
+  drawTimer();
+}
+document.querySelectorAll("[data-seconds]").forEach(btn =>
+  btn.addEventListener("click", () => startTimer(Number(btn.dataset.seconds))));
+toggleBtn.addEventListener("click", () => timerId ? stopTimer() : startTimer());
+drawTimer();
+
+/* ---------- Dane ---------- */
+fetch(`./data.json?t=${Date.now()}`, {cache: "no-store"})
+  .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
+  .then(data => {
+    DATA = data;
+    currentPlan = PLAN_ORDER.includes(data.today_default) ? data.today_default : "Push A";
+    render();
+  })
+  .catch(err => {
+    $("#meta").textContent = "Nie udało się wczytać data.json.";
+    $("#app").innerHTML =
+      `<div class="error">Błąd wczytywania danych (${esc(err.message)}).<br>` +
+      `Sprawdź, czy obok index.html leży aktualny plik data.json wygenerowany przez progression_coach.py.</div>`;
+  });
+</script>
+</body>
+</html>
